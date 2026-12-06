@@ -27,29 +27,19 @@ describe('калькулятор суммы корзины', () => {
 
   it('скидка 20% корректно применяется на превышение 50k от суммы корзины', () => {
     expect(calculate(50000, 2)).toEqual(50000);
-
-    // ситуации, когда скидка не должна применяться
     expect(calculate(50100, 1, MINUS_300)).toEqual(49800);
     expect(calculate(52300, 30, MINUS_300)).toEqual(49400);
     expect(calculate(52000, 22)).toEqual(49400);
-
-    // ситуации, когда скидка должна применяться
     expect(calculate(60300, 1, MINUS_300)).toEqual(58000);
-    // 70 000 - 5% - 20% на превышение
     expect(calculate(70000, 12)).toEqual(63200);
-    // 70 000 - 300 - 5% - 20% на превышение
     expect(calculate(70300, 12, MINUS_300)).toEqual(63200);
   });
 
   it(`промокод ${MINUS_15_PERCENT} на скидку 15% на корзину с суммой 20k+ применятеся корректно`, () => {
     expect(calculate(19000, 4, MINUS_15_PERCENT)).toEqual(19000);
     expect(calculate(20000, 2, MINUS_15_PERCENT)).toEqual(17000);
-
-    // 21 000 - 5% < 20k, промокод не сработает
     expect(calculate(21000, 12, MINUS_15_PERCENT)).toEqual(19950);
-    // 60 000 - 20% на превышение - 15%
     expect(calculate(60000, 1, MINUS_15_PERCENT)).toEqual(49300);
-    // 60 000 - 5% - 20% на превышение - 15%
     expect(calculate(60000, 94, MINUS_15_PERCENT)).toEqual(47260);
   });
 });
